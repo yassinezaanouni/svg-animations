@@ -4,7 +4,9 @@ import { useState } from "react";
 import { motion } from "motion/react";
 
 const Page = () => {
-  const [shape, setShape] = useState<"cross" | "arrow" | "plus" | "x">("cross");
+  const [shape, setShape] = useState<
+    "cross" | "arrow" | "plus" | "x" | "hashtag"
+  >("cross");
 
   const getLineCoords = () => {
     if (shape === "arrow") {
@@ -31,6 +33,17 @@ const Page = () => {
         diagonal1: { x1: 0, y1: 0, x2: 400, y2: 400 },
         diagonal2: { x1: 400, y1: 0, x2: 0, y2: 400 },
       };
+    } else if (shape === "hashtag") {
+      return {
+        // Upper horizontal line
+        horizontal: { x1: 100, y1: 140, x2: 300, y2: 160 },
+        // Left vertical line (tilted to the left)
+        vertical: { x1: 160, y1: 80, x2: 160, y2: 300 },
+        // Lower horizontal line
+        diagonal1: { x1: 100, y1: 220, x2: 300, y2: 240 },
+        // Right vertical line (tilted to the left)
+        diagonal2: { x1: 240, y1: 90, x2: 240, y2: 300 },
+      };
     } else {
       // cross
       return {
@@ -49,7 +62,7 @@ const Page = () => {
       <motion.svg
         viewBox="0 0 400 400"
         className="size-40"
-        animate={{ rotate: shape === "x" ? 90 : 0 }}
+        animate={{ rotate: shape === "x" || shape === "hashtag" ? 90 : 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         {/* Horizontal line */}
@@ -113,6 +126,13 @@ const Page = () => {
           disabled={shape === "x"}
         >
           X
+        </button>
+        <button
+          onClick={() => setShape("hashtag")}
+          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
+          disabled={shape === "hashtag"}
+        >
+          #
         </button>
       </div>
     </div>

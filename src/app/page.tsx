@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 const Page = () => {
   const [shape, setShape] = useState<
-    "cross" | "arrow" | "plus" | "x" | "hashtag"
+    "cross" | "arrow" | "plus" | "x" | "hashtag" | "parallel"
   >("cross");
 
   const getLineCoords = () => {
@@ -44,6 +44,17 @@ const Page = () => {
         // Right vertical line (tilted to the left)
         diagonal2: { x1: 240, y1: 90, x2: 240, y2: 300 },
       };
+    } else if (shape === "parallel") {
+      return {
+        // Top horizontal connector (exactly horizontal)
+        horizontal: { x1: 50, y1: 100, x2: 250, y2: 100 },
+        // Left diagonal (more diagonal angle)
+        vertical: { x1: 50, y1: 100, x2: 150, y2: 300 },
+        // Bottom horizontal connector (exactly horizontal)
+        diagonal1: { x1: 100, y1: 200, x2: 300, y2: 200 },
+        // Right diagonal (parallel to left, offset up by 50% of length)
+        diagonal2: { x1: 200, y1: 0, x2: 300, y2: 200 },
+      };
     } else {
       // cross
       return {
@@ -62,7 +73,10 @@ const Page = () => {
       <motion.svg
         viewBox="0 0 400 400"
         className="size-40"
-        animate={{ rotate: shape === "x" || shape === "hashtag" ? 90 : 0 }}
+        animate={{
+          rotate:
+            shape === "x" || shape === "hashtag" || shape === "plus" ? 90 : 0,
+        }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         {/* Horizontal line */}
@@ -133,6 +147,13 @@ const Page = () => {
           disabled={shape === "hashtag"}
         >
           #
+        </button>
+        <button
+          onClick={() => setShape("parallel")}
+          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
+          disabled={shape === "parallel"}
+        >
+          Parallel
         </button>
       </div>
     </div>

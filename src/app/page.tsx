@@ -1,12 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
+import { Button } from "@/components/ui/button";
 
 const Page = () => {
   const [shape, setShape] = useState<
     "cross" | "arrow" | "plus" | "x" | "hashtag" | "parallel"
   >("cross");
+  const [isCycling, setIsCycling] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  const shapeOrder: Array<typeof shape> = [
+    "cross",
+    "x",
+    "arrow",
+    "hashtag",
+    "parallel",
+    "plus",
+  ];
+
+  const cycleToNext = () => {
+    setShape((currentShape) => {
+      const currentIndex = shapeOrder.indexOf(currentShape);
+      const nextIndex = (currentIndex + 1) % shapeOrder.length;
+      return shapeOrder[nextIndex];
+    });
+  };
+
+  const toggleCycle = () => {
+    setIsCycling(!isCycling);
+  };
+
+  useEffect(() => {
+    if (isCycling) {
+      intervalRef.current = setInterval(() => {
+        cycleToNext();
+      }, 1200);
+    } else {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    }
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isCycling]);
 
   const getLineCoords = () => {
     if (shape === "arrow") {
@@ -83,78 +126,105 @@ const Page = () => {
         <motion.line
           animate={coords.horizontal}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="black"
-          strokeWidth="8"
+          stroke="#F62C00"
+          strokeWidth="16"
         />
 
         {/* Vertical line */}
         <motion.line
           animate={coords.vertical}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="black"
-          strokeWidth="8"
+          stroke="#F62C00"
+          strokeWidth="16"
         />
 
         {/* Diagonal line (top-left to bottom-right) */}
         <motion.line
           animate={coords.diagonal1}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="black"
-          strokeWidth="8"
+          stroke="#F62C00"
+          strokeWidth="16"
         />
 
         {/* Diagonal line (top-right to bottom-left) */}
         <motion.line
           animate={coords.diagonal2}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="black"
-          strokeWidth="8"
+          stroke="#F62C00"
+          strokeWidth="16"
         />
       </motion.svg>
 
-      <div className="flex gap-4">
-        <button
-          onClick={() => setShape("cross")}
-          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
-          disabled={shape === "cross"}
+      <div className="flex flex-col items-center gap-4">
+        <Button
+          onClick={toggleCycle}
+          variant={isCycling ? "destructive" : "default"}
+          size="lg"
         >
-          Cross
-        </button>
-        <button
-          onClick={() => setShape("arrow")}
-          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
-          disabled={shape === "arrow"}
-        >
-          Arrow
-        </button>
-        <button
-          onClick={() => setShape("plus")}
-          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
-          disabled={shape === "plus"}
-        >
-          Plus
-        </button>
-        <button
-          onClick={() => setShape("x")}
-          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
-          disabled={shape === "x"}
-        >
-          X
-        </button>
-        <button
-          onClick={() => setShape("hashtag")}
-          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
-          disabled={shape === "hashtag"}
-        >
-          #
-        </button>
-        <button
-          onClick={() => setShape("parallel")}
-          className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50"
-          disabled={shape === "parallel"}
-        >
-          Parallel
-        </button>
+          {isCycling ? "Stop Cycle" : "Start Cycle"}
+        </Button>
+        <div className="flex gap-4 flex-wrap justify-center">
+          <Button
+            onClick={() => {
+              setIsCycling(false);
+              setShape("cross");
+            }}
+            variant={shape === "cross" ? "default" : "outline"}
+            size="lg"
+          >
+            Cross
+          </Button>
+          <Button
+            onClick={() => {
+              setIsCycling(false);
+              setShape("x");
+            }}
+            variant={shape === "x" ? "default" : "outline"}
+            size="lg"
+          >
+            X
+          </Button>
+          <Button
+            onClick={() => {
+              setIsCycling(false);
+              setShape("arrow");
+            }}
+            variant={shape === "arrow" ? "default" : "outline"}
+            size="lg"
+          >
+            Arrow
+          </Button>
+          <Button
+            onClick={() => {
+              setIsCycling(false);
+              setShape("hashtag");
+            }}
+            variant={shape === "hashtag" ? "default" : "outline"}
+            size="lg"
+          >
+            #
+          </Button>
+          <Button
+            onClick={() => {
+              setIsCycling(false);
+              setShape("parallel");
+            }}
+            variant={shape === "parallel" ? "default" : "outline"}
+            size="lg"
+          >
+            Parallel
+          </Button>
+          <Button
+            onClick={() => {
+              setIsCycling(false);
+              setShape("plus");
+            }}
+            variant={shape === "plus" ? "default" : "outline"}
+            size="lg"
+          >
+            Plus
+          </Button>
+        </div>
       </div>
     </div>
   );

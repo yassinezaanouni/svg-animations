@@ -23,8 +23,11 @@ const Page = () => {
       };
     } else if (shape === "x") {
       return {
-        horizontal: { x1: 200, y1: 200, x2: 200, y2: 200 },
-        vertical: { x1: 200, y1: 200, x2: 200, y2: 200 },
+        // Horizontal line rotates to become top-left to bottom-right diagonal
+        horizontal: { x1: 0, y1: 0, x2: 400, y2: 400 },
+        // Vertical line rotates to become top-right to bottom-left diagonal
+        vertical: { x1: 400, y1: 0, x2: 0, y2: 400 },
+
         diagonal1: { x1: 0, y1: 0, x2: 400, y2: 400 },
         diagonal2: { x1: 400, y1: 0, x2: 0, y2: 400 },
       };
@@ -43,11 +46,16 @@ const Page = () => {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 gap-8">
-      <svg viewBox="0 0 400 400" className="size-40">
+      <motion.svg
+        viewBox="0 0 400 400"
+        className="size-40"
+        animate={{ rotate: shape === "x" ? 90 : 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
         {/* Horizontal line */}
         <motion.line
           animate={coords.horizontal}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           stroke="black"
           strokeWidth="8"
         />
@@ -55,7 +63,7 @@ const Page = () => {
         {/* Vertical line */}
         <motion.line
           animate={coords.vertical}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           stroke="black"
           strokeWidth="8"
         />
@@ -63,7 +71,7 @@ const Page = () => {
         {/* Diagonal line (top-left to bottom-right) */}
         <motion.line
           animate={coords.diagonal1}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           stroke="black"
           strokeWidth="8"
         />
@@ -71,11 +79,11 @@ const Page = () => {
         {/* Diagonal line (top-right to bottom-left) */}
         <motion.line
           animate={coords.diagonal2}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           stroke="black"
           strokeWidth="8"
         />
-      </svg>
+      </motion.svg>
 
       <div className="flex gap-4">
         <button

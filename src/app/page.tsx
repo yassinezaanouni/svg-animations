@@ -20,6 +20,15 @@ const Page = () => {
     "plus",
   ];
 
+  const shapeButtons = [
+    { shape: "cross" as const, label: "Cross" },
+    { shape: "x" as const, label: "X" },
+    { shape: "arrow" as const, label: "Arrow" },
+    { shape: "hashtag" as const, label: "#" },
+    { shape: "parallel" as const, label: "Parallel" },
+    { shape: "plus" as const, label: "Plus" },
+  ];
+
   const getShapeColor = () => {
     switch (shape) {
       case "cross":
@@ -132,7 +141,7 @@ const Page = () => {
   const color = getShapeColor();
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 gap-8">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 gap-20">
       <motion.svg
         viewBox="0 0 400 400"
         className="size-40"
@@ -180,66 +189,19 @@ const Page = () => {
           {isCycling ? "Stop Cycle" : "Start Cycle"}
         </Button>
         <div className="flex gap-4 flex-wrap justify-center">
-          <Button
-            onClick={() => {
-              setIsCycling(false);
-              setShape("cross");
-            }}
-            variant={shape === "cross" ? "default" : "outline"}
-            size="lg"
-          >
-            Cross
-          </Button>
-          <Button
-            onClick={() => {
-              setIsCycling(false);
-              setShape("x");
-            }}
-            variant={shape === "x" ? "default" : "outline"}
-            size="lg"
-          >
-            X
-          </Button>
-          <Button
-            onClick={() => {
-              setIsCycling(false);
-              setShape("arrow");
-            }}
-            variant={shape === "arrow" ? "default" : "outline"}
-            size="lg"
-          >
-            Arrow
-          </Button>
-          <Button
-            onClick={() => {
-              setIsCycling(false);
-              setShape("hashtag");
-            }}
-            variant={shape === "hashtag" ? "default" : "outline"}
-            size="lg"
-          >
-            #
-          </Button>
-          <Button
-            onClick={() => {
-              setIsCycling(false);
-              setShape("parallel");
-            }}
-            variant={shape === "parallel" ? "default" : "outline"}
-            size="lg"
-          >
-            Parallel
-          </Button>
-          <Button
-            onClick={() => {
-              setIsCycling(false);
-              setShape("plus");
-            }}
-            variant={shape === "plus" ? "default" : "outline"}
-            size="lg"
-          >
-            Plus
-          </Button>
+          {shapeButtons.map((btn) => (
+            <Button
+              key={btn.shape}
+              onClick={() => {
+                setIsCycling(false);
+                setShape(btn.shape);
+              }}
+              variant={shape === btn.shape ? "default" : "outline"}
+              size="lg"
+            >
+              {btn.label}
+            </Button>
+          ))}
         </div>
       </div>
     </div>

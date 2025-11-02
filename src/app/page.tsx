@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 
@@ -20,13 +20,32 @@ const Page = () => {
     "plus",
   ];
 
-  const cycleToNext = () => {
+  const getShapeColor = () => {
+    switch (shape) {
+      case "cross":
+        return "#E072DE";
+      case "arrow":
+        return "#04A58E";
+      case "hashtag":
+        return "#4E71F6";
+      case "parallel":
+        return "#F68200";
+      case "plus":
+        return "#3E4647";
+      case "x":
+        return "#F62C00";
+      default:
+        return "#F62C00";
+    }
+  };
+
+  const cycleToNext = useCallback(() => {
     setShape((currentShape) => {
       const currentIndex = shapeOrder.indexOf(currentShape);
       const nextIndex = (currentIndex + 1) % shapeOrder.length;
       return shapeOrder[nextIndex];
     });
-  };
+  }, []);
 
   const toggleCycle = () => {
     setIsCycling(!isCycling);
@@ -110,6 +129,7 @@ const Page = () => {
   };
 
   const coords = getLineCoords();
+  const color = getShapeColor();
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 gap-8">
@@ -124,33 +144,29 @@ const Page = () => {
       >
         {/* Horizontal line */}
         <motion.line
-          animate={coords.horizontal}
+          animate={{ ...coords.horizontal, stroke: color }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="#F62C00"
           strokeWidth="16"
         />
 
         {/* Vertical line */}
         <motion.line
-          animate={coords.vertical}
+          animate={{ ...coords.vertical, stroke: color }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="#F62C00"
           strokeWidth="16"
         />
 
         {/* Diagonal line (top-left to bottom-right) */}
         <motion.line
-          animate={coords.diagonal1}
+          animate={{ ...coords.diagonal1, stroke: color }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="#F62C00"
           strokeWidth="16"
         />
 
         {/* Diagonal line (top-right to bottom-left) */}
         <motion.line
-          animate={coords.diagonal2}
+          animate={{ ...coords.diagonal2, stroke: color }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          stroke="#F62C00"
           strokeWidth="16"
         />
       </motion.svg>
